@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>App Portfolio | KINGLEE®</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --brown: #24150f;
+    --brown2: #321e15;
+    --cream: #f5eee3;
+    --muted: #c2b2a2;
+    --accent: #b77a54;
+    --line: rgba(225,190,157,.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--brown);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1240px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    height: 78px;
+    border-bottom: 1px solid var(--line);
+}
+
+nav {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.back-link {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+/* INTRO */
+
+.portfolio-intro {
+    padding: 100px 0 65px;
+}
+
+.label {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: clamp(38px, 5vw, 58px);
+}
+
+h1 em {
+    color: #d4a27e;
+}
+
+.intro-text {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    max-width: 520px;
+    margin-top: 20px;
+}
+
+/* APPLICATION GRID */
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px 25px;
+    padding-bottom: 100px;
+}
+
+/* PHONE-SHAPED APPLICATION PREVIEW */
+
+.app-image {
+    width: 190px;
+    height: 370px;
+    margin: 35px auto 10px;
+    padding: 6px;
+    overflow: hidden;
+    background: #120b08;
+    border: 1px solid rgba(225,190,157,.35);
+    border-radius: 30px;
+    position: relative;
+}
+
+.app-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 23px;
+    transition: transform .4s ease;
+}
+
+.app-card:hover .app-image img {
+    transform: scale(1.03);
+}
+
+.app-card {
+    background: var(--brown2);
+    overflow: hidden;
+    padding-top: 10px;
+}
+
+
+
+.app-info {
+    padding: 25px;
+}
+
+.app-info small {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.app-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.app-info p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.visit-link {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 20px;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.visit-link:hover {
+    background: #d09a75;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 25px 0;
+}
+
+footer p {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* MOBILE */
+
+
+
+   /* .portfolio-intro {
+        padding: 75px 0 45px;
+    }*/
+@media(max-width:700px) {
+    .app-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .app-image {
+        width: 180px;
+        height: 350px;
+    }
+}
+
+.app-image {
+    width: 190px;
+    height: 370px;
+    margin: 35px auto 10px;
+    padding: 6px;
+    overflow: hidden;
+    background: #120b08;
+    border: 1px solid rgba(225,190,157,.35);
+    border-radius: 30px;
+    position: relative;
+}
+
+.app-image img,
+.app-image video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 23px;
+}
+
+.app-image video {
+    display: none;
+}
+
+.app-image.playing img {
+    display: none;
+}
+
+.app-image.playing video {
+    display: block;
+}
+ 
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a href="index.html" class="logo">KINGLEE<span>®</span></a>
+        <a href="index.html" class="back-link">← BACK TO HOME</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="portfolio-intro container">
+
+        <div class="label">KINGLEE® — APPLICATION PORTFOLIO</div>
+
+        <h1>Applications I've <em>created.</em></h1>
+
+        <p class="intro-text">
+            Explore our collection of applications and digital products.
+            Each experience is thoughtfully designed and developed
+            to bring ideas to life.
+        </p>
+
+    </section>
+
+    <section class="container app-grid">
+
+        <!-- APP 01 -->
+
+        <article class="app-card">
+
+            <div class="app-image">
+                <img src="Used/kiatbu-pic.jpeg" alt="Alfred application preview">
+            
+              <video class="app-video" playsinline muted loop>
+        <source src="app/Kitabu.mp4" type="video/mp4">
+    </video>
+            </div>
+
+            <div class="app-info">
+                <small>APPLICATION DEVELOPMENT — 01</small>
+                <h2>Kitabu App</h2>
+                <p>A digital application designed and developed by KINGLEE.</p>
+
+                <button class="visit-link play-app" type="button">
+    VIEW APPLICATION ↗
+</button>
+            </div>
+
+        </article>
+
+        <!-- APP 02 -->
+
+        <article class="app-card">
+
+            <div class="app-image">
+                <img src="Used/register.png" alt="Ramus application preview">
+            </div>
+
+            <div class="app-info">
+                <small>APPLICATION DEVELOPMENT — 02</small>
+                <h2>African Textbook Hub</h2>
+                <p>A digital experience developed with creativity and purpose.</p>
+
+                <a href="https://your-ramus-app-link.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="visit-link">
+                    VIEW APPLICATION ↗
+                </a>
+            </div>
+
+        </article>
+
+        <!-- APP 03 
+
+        <article class="app-card">
+
+            <div class="app-image">
+                <img src="Kinglee.png" alt="Kinglee application preview">
+            </div>
+
+            <div class="app-info">
+                <small>APPLICATION DEVELOPMENT — 03</small>
+                <h2>Kinglee</h2>
+                <p>A custom digital solution created by KINGLEE.</p>
+
+                <a href="https://your-kinglee-app-link.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="visit-link">
+                    VIEW APPLICATION ↗
+                </a>
+            </div>
+
+        </article>
+
+        APP 04 
+
+        <article class="app-card">
+
+            <div class="app-image">
+                <img src="mindmate.png" alt="MindMate application preview">
+            </div>
+
+            <div class="app-info">
+                <small>APPLICATION DEVELOPMENT — 04</small>
+                <h2>MindMate</h2>
+                <p>An application designed to turn an idea into a digital experience.</p>
+
+                <a href="https://your-mindmate-app-link.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="visit-link">
+                    VIEW APPLICATION ↗
+                </a>
+            </div>
+
+        </article>-->
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 KINGLEE® — Turning Dreams Into Reality.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".play-app").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const card = this.closest(".app-card");
+        const phone = card.querySelector(".app-image");
+        const video = phone.querySelector("video");
+
+        if (!video) return;
+
+        if (video.paused) {
+
+            document.querySelectorAll(".app-image video").forEach(v => {
+                v.pause();
+                v.currentTime = 0;
+                v.closest(".app-image").classList.remove("playing");
+            });
+
+            phone.classList.add("playing");
+
+            video.play();
+
+            this.innerHTML = "PAUSE PREVIEW ↗";
+
+        } else {
+
+            video.pause();
+            phone.classList.remove("playing");
+
+            this.innerHTML = "VIEW APPLICATION ↗";
+        }
+
+    });
+
+});
+</script>
+</body>
+</html>

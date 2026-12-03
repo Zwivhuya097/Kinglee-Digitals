@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINGLEE® | Turning Dreams Into Reality</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<style>
+:root {
+    --brown: #24150f;
+    --brown2: #321e15;
+    --brown3: #42291e;
+    --cream: #f5eee3;
+    --muted: #c2b2a2;
+    --accent: #b77a54;
+    --line: rgba(225,190,157,.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--brown);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1240px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    height: 78px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(36,21,15,.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+nav {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    letter-spacing: 5px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #e2d5c8;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #d49b73;
+}
+
+.nav-button {
+    padding: 12px 20px;
+    background: var(--accent);
+    color: white !important;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--cream);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 740px;
+    padding-top: 78px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 78% 48%, #68432d 0%, transparent 43%),
+        linear-gradient(110deg, #24150f 35%, #382319 75%, #4a2d20);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--brown) 0%, transparent 23%);
+    pointer-events: none;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text {
+    padding: 75px 0;
+}
+
+.kicker {
+    color: #d29a73;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 26px;
+    text-transform: uppercase;
+}
+
+.gold-line {
+    width: 45px;
+    height: 1px;
+    background: #c28a62;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.18;
+    font-weight: 500;
+}
+
+h1 em {
+    color: #d4a27e;
+    font-weight: 500;
+}
+
+.hero-description {
+    color: #d0bfb0;
+    font-size: 13px;
+    line-height: 2;
+    max-width: 460px;
+    margin: 25px 0 32px;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 23px;
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: #a96f4d;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #c18a66;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid rgba(245,238,227,.55);
+    color: var(--cream);
+}
+
+.btn-outline:hover {
+    border-color: #d4a27e;
+    color: #d4a27e;
+}
+
+/* FOUNDER PHOTO WITH GLASS OVERLAY */
+
+.hero-image {
+    height: 590px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    isolation: isolate;
+}
+
+.hero-image img {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    max-height: 560px;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom;
+    background: transparent;
+}
+
+/* Subtle transparent glass layer */
+
+.glass-overlay {
+    position: absolute;
+    z-index: 2;
+    width: min(82%, 390px);
+    height: 82%;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 180px 180px 12px 12px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.12),
+            rgba(255,255,255,.025) 48%,
+            rgba(183,122,84,.10)
+        );
+    backdrop-filter: blur(0.1px);
+    -webkit-backdrop-filter: blur(1.5px);
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.12),
+        0 15px 45px rgba(0,0,0,.12);
+    pointer-events: none;
+}
+
+.glass-overlay::before {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 12%;
+    width: 35%;
+    height: 1px;
+    background: rgba(255,255,255,.35);
+}
+
+.image-light {
+    position: absolute;
+    z-index: 0;
+    width: 400px;
+    height: 400px;
+    bottom: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(205,157,117,.24), transparent 70%);
+}
+
+/* INTRO STRIP */
+
+.strip {
+    background: #1c100b;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 23px 0;
+}
+
+.strip-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.strip-content span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #d9c8b8;
+}
+
+.strip-content b {
+    color: #c58a64;
+    margin-right: 8px;
+}
+
+/* SECTIONS */
+
+section:not(.hero) {
+    padding: 100px 0;
+}
+
+.label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #c58a64;
+    margin-bottom: 18px;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px,4vw,45px);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.title em {
+    color: #cb9974;
+}
+
+.text {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 20px;
+    max-width: 520px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #f0e7da;
+    color: #29180f;
+}
+
+.about .text {
+    color: #746052;
+}
+
+.about .label {
+    color: #996345;
+}
+
+.about .title em {
+    color: #996345;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 85px;
+    align-items: center;
+}
+
+.about-art {
+    min-height: 340px;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.04), transparent),
+        #321e15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-art::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.045);
+    backdrop-filter: blur(0.1px);
+    -webkit-backdrop-filter: blur(2px);
+    pointer-events: none;
+}
+
+.about-art span {
+    position: relative;
+    z-index: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    letter-spacing: 8px;
+    color: #d1a27e;
+}
+
+/* SERVICES */
+
+.services {
+    background: #2b1a12;
+}
+
+.heading-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+}
+
+.service-card {
+    min-height: 255px;
+    padding: 32px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: .3s;
+}
+
+.service-card:hover {
+    background: #382319;
+}
+
+.service-card small {
+    color: #cd9872;
+    letter-spacing: 2px;
+}
+
+.service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 500;
+    margin: 38px 0 15px;
+}
+
+.service-card p {
+    font-size: 12px;
+    color: #c3b1a1;
+    line-height: 1.9;
+}
+
+/* PROJECTS */
+
+.projects {
+    background: #f0e7da;
+    color: #29180f;
+}
+
+.projects .label {
+    color: #996345;
+}
+
+.projects .title em {
+    color: #996345;
+}
+
+.projects .text {
+    color: #746052;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.project-card {
+    background: #e7dacb;
+}
+
+.project-preview {
+    height: 260px;
+    background:
+        radial-gradient(circle at 50% 50%, #68432d, transparent 70%),
+        #321e15;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-preview::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.055);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    pointer-events: none;
+}
+
+.project-preview span {
+    position: relative;
+    z-index: 1;
+    color: #e6c4a8;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info small {
+    color: #986344;
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.project-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.project-info p {
+    color: #796656;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    background:
+        radial-gradient(ellipse at center, #533322, transparent 65%),
+        #24150f;
+    text-align: center;
+}
+
+.contact .text {
+    margin: 20px auto 28px;
+}
+
+.email {
+    display: inline-block;
+    color: #d6a27c;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 28px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #1b100b;
+    border-top: 1px solid var(--line);
+    padding: 26px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer p {
+    font-size: 11px;
+    color: #ad9b8b;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        height: 430px;
+    }
+
+    .hero-image img {
+        max-height: 420px;
+    }
+
+    .glass-overlay {
+        height: 82%;
+        width: min(82%, 330px);
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    header {
+        height: 70px;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: #29180f;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        padding-top: 100px;
+    }
+
+    h1 {
+        font-size: 43px;
+    }
+
+    .hero-image {
+        height: 350px;
+    }
+
+    .hero-image img {
+        max-height: 340px;
+    }
+
+    .glass-overlay {
+        height: 82%;
+        width: min(82%, 280px);
+    }
+
+    .image-light {
+        width: 280px;
+        height: 280px;
+    }
+
+    section:not(.hero) {
+        padding: 75px 0;
+    }
+
+    .heading-row {
+        display: block;
+    }
+
+    .service-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .strip-content {
+        justify-content: center;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .email {
+        font-size: 22px;
+    }
+}
+
+.video-preview {
+    height: 260px;
+    overflow: hidden;
+    background: #24150f;
+}
+
+.video-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: none;
+    opacity: 1;
+    transform: none;
+}
+
+.video-preview,
+.video-preview video {
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.video-preview::before {
+    display: none !important;
+}
+
+.video-preview video {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: none !important;
+    opacity: 1;
+}
+
+/* WEBSITE PROJECT COLLAGE */
+
+.project-gallery-link {
+    display: block;
+    color: inherit;
+}
+
+.project-collage {
+    height: 300px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 5px;
+    padding: 5px;
+    background: #24150f;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-collage::before {
+    display: none;
+}
+
+.project-collage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+}
+
+.project-gallery-link:hover .project-collage img {
+    transform: scale(1.04);
+}
+
+.view-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(36,21,15,.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: .3s ease;
+    z-index: 3;
+}
+
+.view-overlay span {
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    border: 1px solid rgba(255,255,255,.7);
+    padding: 15px 23px;
+}
+
+/* Subtle hover effect */
+.project-gallery-link:hover .view-overlay {
+    background: rgba(36,21,15,.68);
+}
+
+
+
+
+
+@media(max-width:650px) {
+
+    .app-project {
+        grid-column: 1 / -1;
+    }
+
+    .app-project .project-collage {
+        height: 2000px;
+    }
+
+    .app-project .project-info {
+        padding: 12px;
+    }
+
+    .app-project .project-info small {
+        font-size: 8px;
+    }
+
+    .app-project .project-info h3 {
+        font-size: 16px;
+    }
+
+    .app-project .project-info p {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a href="#home" class="logo">KINGLEE<span>®</span></a>
+
+        <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#services">SERVICES</a></li>
+            <li><a href="#projects">PROJECTS</a></li>
+            <li><a href="#contact" class="nav-button">CONTACT</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+            <div class="kicker">KINGLEE® — Digital Development Studio</div>
+            <div class="gold-line"></div>
+
+            <h1>
+                Premium Digital<br>
+                Experiences,<br>
+                <em>Built For You.</em>
+            </h1>
+
+            <p class="hero-description">
+                KINGLEE transforms ideas into powerful digital experiences.
+                We create beautiful websites, custom web applications
+                and modern mobile apps that bring your vision to life.
+            </p>
+
+            <div class="buttons">
+                <a href="#services" class="btn btn-primary">EXPLORE SERVICES</a>
+                <a href="#projects" class="btn btn-outline">VIEW OUR WORK</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-light"></div>
+            <img src="Used/ray1.jpeg" alt="KINGLEE Founder">
+            <div class="glass-overlay" aria-hidden="true"></div>
+        </div>
+
+    </div>
+</section>
+
+<div class="strip">
+    <div class="container strip-content">
+        <span><b>✦</b> WEBSITE DEVELOPMENT</span>
+        <span><b>✦</b> WEB APPLICATIONS</span>
+        <span><b>✦</b> MOBILE APP DEVELOPMENT</span>
+        <span><b>✦</b> DIGITAL DESIGN</span>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <div class="container about-grid">
+
+        <div class="about-art">
+            <span>KINGLEE®</span>
+        </div>
+
+        <div>
+            <div class="label">01 — About KINGLEE</div>
+
+            <h2 class="title">
+                Creativity meets<br>
+                <em>technology.</em>
+            </h2>
+
+            <p class="text">
+                KINGLEE is a digital development brand focused on bringing
+                ambitious ideas to life. We build professional websites,
+                custom web applications and mobile apps.
+            </p>
+
+            <p class="text">
+                Our approach combines thoughtful design, modern technology
+                and attention to detail. We believe every idea deserves
+                a digital experience that makes an impression.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+    <div class="container">
+
+        <div class="heading-row">
+            <div>
+                <div class="label">02 — Our Services</div>
+                <h2 class="title">What I <em>Create.</em></h2>
+            </div>
+
+            <p class="text">
+                Complete digital solutions, thoughtfully designed
+                and developed around your vision.
+            </p>
+        </div>
+
+        <div class="service-grid">
+
+            <article class="service-card">
+                <small>01 / WEB</small>
+                <h3>Website Development</h3>
+                <p>Elegant, responsive websites that help businesses establish a strong online presence.</p>
+            </article>
+
+            <article class="service-card">
+                <small>02 / WEB APPS</small>
+                <h3>Web Application Development</h3>
+                <p>Custom platforms, dashboards and business systems built around your requirements.</p>
+            </article>
+
+            <article class="service-card">
+                <small>03 / MOBILE</small>
+                <h3>Mobile App Development</h3>
+                <p>Modern mobile applications that bring your services and ideas to people's devices.</p>
+            </article>
+
+            <article class="service-card">
+                <small>04 / DESIGN</small>
+                <h3>UI & UX Design</h3>
+                <p>Beautiful interfaces and intuitive user experiences with attention to every detail.</p>
+            </article>
+
+            <article class="service-card">
+                <small>05 / E-COMMERCE</small>
+                <h3>E-commerce Solutions</h3>
+                <p>Online stores that make it easier to showcase products and connect with customers.</p>
+            </article>
+
+            <!--<article class="service-card">
+                <small>06 / CUSTOM</small>
+                <h3>Custom Digital Solutions</h3>
+                <p>Unique digital products designed and developed to turn your ideas into reality.</p>
+            </article>-->
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+    <div class="container">
+
+        <div class="label">03 — Our Portfolio</div>
+        <h2 class="title">Selected <em>Projects.</em></h2>
+
+        <p class="text">
+            A selection of digital experiences created by KINGLEE.
+        </p>
+
+        <div class="project-grid">
+
+    <article class="project-card">
+
+    <a href="portfolio.html" class="project-gallery-link">
+
+        <div class="project-preview project-collage">
+
+            <img src="alfred.png" alt="Website homepage">
+            <img src="Used/ramus.png" alt="Website section">
+            <img src="Used/Kinglee.png" alt="Website design">
+            <img src="Used/mindmate.png" alt="Website mobile view">
+
+            <div class="view-overlay">
+                <span>VIEW WEBSITES ↗</span>
+            </div>
+
+        </div>
+
+    </a>
+
+    <div class="project-info">
+        <small>WEBSITE DEVELOPMENT</small>
+        <h3>Our Portfolio</h3>
+        <p>Explore websites designed and developed by KINGLEE.</p>
+    </div>
+
+</article>
+
+<article class="project-card app-project">
+
+    <a href="app-portfolio.html" class="project-gallery-link">
+
+        <div class="project-preview project-collage">
+
+            <img src="Used/kiatbu-pic.jpeg" alt="App design 3">
+            <img src="Used/register.png" alt="App design 4">
+
+            <div class="view-overlay">
+                <span>VIEW APPLICATIONS ↗</span>
+            </div>
+
+        </div>
+
+    </a>
+
+    <div class="project-info">
+        <small>APPLICATION DEVELOPMENT</small>
+        <h3>Our Applications</h3>
+        <p>Explore mobile and web applications designed and developed by KINGLEE.</p>
+    </div>
+
+</article>
+
+            
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <div class="label">04 — LET'S WORK TOGETHER</div>
+
+        <div class="contact-grid">
+
+            <!-- LEFT SIDE -->
+
+            <div class="contact-left">
+
+                <h2 class="title">
+                    Let's bring<br>
+                    your <em>vision</em> to life.
+                </h2>
+
+                <p class="contact-description">
+                    Have an idea? We're ready to turn it into something
+                    extraordinary. Tell us about your project and let's
+                    create something meaningful.
+                </p>
+
+                <div class="contact-details">
+
+                    <div class="contact-detail">
+                        <span>EMAIL US</span>
+                        <a href="mailto:raygodzwi@gmail.com">raygodzwi@gmail.com ↗</a>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span>WHAT WE DO</span>
+                        <p>Websites · Applications · Digital Solutions</p>
+                    </div>
+
+                </div>
+
+                <div class="contact-note">
+                    KINGLEE® — Turning Dreams Into Reality.
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE FORM -->
+
+            <div class="contact-form-wrapper">
+
+                <div class="form-heading">
+                    <span>START A PROJECT</span>
+                    <p>Tell us a little about what you have in mind.</p>
+                </div>
+
+                <form id="contactForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="name">YOUR NAME</label>
+                            <input type="text" id="name"
+                                   placeholder="Full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">EMAIL ADDRESS</label>
+                            <input type="email" id="email"
+                                   placeholder="your-email@gmail.com" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">SERVICE NEEDED</label>
+
+                        <select id="service" required>
+                            <option value="" disabled selected>
+                                Select a service
+                            </option>
+                            <option>Website Development</option>
+                            <option>Web Application Development</option>
+                            <option>Mobile App Development</option>
+                            <option>UI/UX Design</option>
+                            <option>E-commerce Development</option>
+                            <option>Other Digital Solutions</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">PROJECT BUDGET</label>
+
+                        <select id="budget" required>
+                            <option value="" disabled selected>
+                                Select your budget
+                            </option>
+                            <option>Under R2,000</option>
+                            <option>R2,000 – R5,000</option>
+                            <option>R5,000 – R10,000</option>
+                            <option>R10,000 – R20,000</option>
+                            <option>R20,000+</option>
+                            <option>Let's discuss</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">TELL US ABOUT YOUR PROJECT</label>
+
+                        <textarea id="message" rows="4"
+                            placeholder="Describe your idea or project..."
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="contact-submit">
+                        SEND PROJECT ENQUIRY
+                        <span>↗</span>
+                    </button>
+
+                    <p class="form-footer">
+                        Your next big idea starts here.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+<footer>
+    <div class="container footer-inner">
+        <a href="#home" class="logo">KINGLEE<span>®</span></a>
+        <p>Turning Dreams Into Reality.</p>
+        <p>© <span id="year"></span> KINGLEE. All rights reserved.</p>
+    </div>
+</footer>
+
+ <!-- External JavaScript -->
+    <script src="contact.js"></script>
+<script>
+const menu = document.getElementById("menu");
+const links = document.getElementById("navLinks");
+
+menu.addEventListener("click", () => {
+    links.classList.toggle("active");
+    menu.textContent = links.classList.contains("active") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        links.classList.remove("active");
+        menu.textContent = "☰";
+    });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
